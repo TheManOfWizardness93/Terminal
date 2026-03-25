@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>jQuery Terminal Demo</title>
+  <!-- jQuery -->
+  <script src="https://cdn.jsdelivr.net/npm/jquery"></script>
+  <!-- jQuery Terminal -->
+  <link href="https://cdn.jsdelivr.net/npm/jquery.terminal/css/jquery.terminal.min.css" rel="stylesheet"/>
+  <script src="https://cdn.jsdelivr.net/npm/jquery.terminal/js/jquery.terminal.min.js"></script>
+  <style>
+    body {
+      background: #000;
+      color: #0f0;
+      margin: 0;
+      height: 100vh;
+      font-family: monospace;
+    }
+    #term {
+      height: 100%;
+    }
+  </style>
+</head>
+<body>
+  <div id="term"></div>
+  <script>
+    jQuery(function($) {
+      $('#term').terminal({
+        hello: function(name = 'world') {
+          this.echo(`Hello, [[;yellow;]${name}]!`);
+        },
+        add: function(...args) {
+          const nums = args.map(Number);
+          if (nums.some(isNaN)) {
+            this.error("Please enter numbers only!");
+          } else {
+            this.echo(nums.reduce((a, b) => a + b, 0));
+          }
+        },
+        cat: function(width = 200, height = 200) {
+          this.echo($(`<img src="https://placekitten.com/${width}/${height}">`));
+        },
+        help: function() {
+          this.echo("Available commands:\n[[;cyan;]hello [name]] - Greet someone\n[[;cyan;]add [a] [b] ...] - Add numbers\n[[;cyan;]cat [w] [h]] - Show a kitten photo\n[[;cyan;]clear] - Clear the terminal");
+        }
+      }, {
+        greetings: '[[;lightgreen;]Welcome to the jQuery Terminal Demo!]\nType [[;cyan;]help] to see available commands.',
+        height: '100%',
+        prompt: 'demo> '
+      });
+    });
+  </script>
+</body>
+</html>
